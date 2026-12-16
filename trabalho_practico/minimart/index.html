@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniMart: The Daily Hustle</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">The Daily Hustle</p>
+        <h1>MiniMart</h1>
+      </div>
+      <div class="stats" aria-label="Store statistics">
+        <div class="stat"><span>DAY</span><strong id="day">1</strong></div>
+        <div class="stat"><span>CASH</span><strong id="cash">€500</strong></div>
+        <div class="stat"><span>CUSTOMERS</span><strong id="customers">0</strong></div>
+      </div>
+    </header>
+
+    <section class="game-layout">
+      <section class="game-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">STORE FLOOR</p></div>
+          <span class="live-indicator warn" id="live-indicator">○ CLOSED</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="game" width="960" height="576" tabindex="0" aria-label="Top-down pixel art supermarket"></canvas>
+        </div>
+        <div class="controls-hint">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
+          <span><kbd>E</kbd> Restock or serve</span>
+          <span>Click shelves, the fridge, checkout, or a customer</span>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="card">
+          <p class="eyebrow">STORE STATUS</p>
+          <h2>Opening checklist</h2>
+          <ul class="checklist">
+            <li><span class="check">✓</span> Store layout created</li>
+            <li><span class="check">✓</span> Shelves installed</li>
+            <li id="check-stock"><span class="pending">○</span> Stock products</li>
+            <li id="check-open"><span class="pending">○</span> Open the store</li>
+            <li id="check-customer"><span class="pending">○</span> Welcome first customer</li>
+            <li id="check-close"><span class="pending">○</span> Close the day</li>
+          </ul>
+        </section>
+        <section class="card">
+          <p class="eyebrow">SELECTED</p>
+          <h2 id="selection-title">Nothing selected</h2>
+          <p class="muted" id="selection-description">Click a shelf, the fridge, the checkout, or a customer.</p>
+          <div id="fixture-panel" hidden>
+            <div class="meter" aria-hidden="true"><span id="stock-fill"></span></div>
+            <p class="detail" id="stock-label"></p>
+            <div class="price-row" id="price-row">
+              <span>Price</span>
+              <div>
+                <button type="button" id="price-down" class="btn tiny" aria-label="Lower price">−</button>
+                <strong id="price-label"></strong>
+                <button type="button" id="price-up" class="btn tiny" aria-label="Raise price">+</button>
+              </div>
+            </div>
+            <p class="detail" id="wholesale-label"></p>
+            <button type="button" id="restock-btn" class="btn primary">Restock</button>
+          </div>
+        </section>
+        <section class="card objective">
+          <p class="eyebrow">TODAY</p>
+          <h2 id="store-heading">Closed · Day 1</h2>
+          <p class="muted" id="store-status">Order stock onto a shelf, then open for the day.</p>
+          <button type="button" id="store-toggle" class="btn primary">Stock a shelf first</button>
+          <ul class="log" id="event-log"></ul>
+        </section>
+      </aside>
+    </section>
+    <footer><span>MINIMART PROTOTYPE</span><span>Built with HTML · CSS · JavaScript · Canvas</span></footer>
+  </main>
+  <div class="modal-backdrop" id="day-report" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="report-title">
+      <p class="eyebrow">END OF DAY</p>
+      <h2 id="report-title">Day 1 closed</h2>
+      <p class="muted" id="report-body"></p>
+      <button type="button" id="next-day" class="btn primary">Start next day</button>
+    </section>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
